@@ -1,0 +1,15 @@
+# AGENTS.md — Compact Engineering Instructions for Bloom
+
+## Core Invariants
+1. **Identity & Stack**: Preserve Bloom's mascot, Crisp Alabaster/Obsidian themes, `Outfit` + `Plus Jakarta Sans` + `JetBrains Mono` typography, and permanent stack (React, TypeScript, Vite, Tailwind, PWA, FastAPI, Supabase Auth, PostgreSQL + pgvector, Ollama, Tauri + Rust). Never migrate to Firebase or another DB without explicit owner approval.
+2. **Fail-Closed Security**: Every `/api/v1/chat/*` and private data route must verify owner identity server-side (`BLOOM_OWNER_USER_ID` + `ES256` JWKS in Supabase mode; server-signed session token in isolated preview mode). Partial/incomplete Supabase configuration must enter `supabase_misconfigured` fail-closed mode and disable preview passcode fallback. Never bypass auth to make previews work.
+3. **No Secrets or Tokens in Client**: Keep `GEMINI_API_KEY`, `BLOOM_PREVIEW_PASSCODE`, `SUPABASE_PUBLISHABLE_KEY`, and all Supabase access/refresh tokens strictly server-side behind the opaque `HttpOnly` cookie (`bloom_owner_sid`) + `X-Requested-With` CSRF check. Verify Supabase Auth exclusively via public-key ECC P-256 (`ES256`) JWKS (`SUPABASE_JWKS_URL`)—never a legacy shared JWT secret, and never manual JWT paste UI. Never store auth tokens in `localStorage`/`sessionStorage` or log credentials/tokens.
+4. **Storage Boundary**: Keep application code behind `StorageRepository` (`src/services/storage/index.ts`). Treat browser storage strictly as temporary dev preview/UI prefs/drafts—never authoritative data.
+5. **PWA Privacy**: Never cache `/api/*`, auth headers, or private conversations in the service worker.
+6. **Zero Fake Features**: Implement milestones incrementally. Never add mock agents, fake voice loops, or silent paid-model fallbacks.
+7. **Cost & Safety Gate**: Never enable billing, deploy publicly, push to GitHub, or connect/modify external Supabase resources without explicit approval.
+8. **Always-Active Token Engine**: Apply token optimization by default across engineering and runtime orchestration (`TOKEN_SAVING.md`, bounded context/upstream compaction) with no OFF toggle. Security and correctness always override token optimization.
+9. **Responsive UI Release Gate**: Desktop and mobile UI quality (`320, 375, 390, 430, 768, 1024, 1280, 1920px`, light + dark themes) is a permanent release gate (`ENGINEERING_STANDARDS.md`, `DEFINITION_OF_DONE.md`). Zero unintended overlap, clipping, or horizontal overflow—fix root causes rather than hiding overflow with `overflow-x-hidden`. Enforce `>=16px` mobile font size on inputs/textareas/selects, `>=44px` mobile touch targets, safe-area + `--bloom-vvh` keyboard handling, and honest distinction between automated checks and real rendered visual verification.
+10. **Approved Roadmap Pillars (Documented Only Until Scheduled Milestones)**: Preserve architecture alignment for always-active Token Engine, high-priority Dynamic Notch, customizable widgets, Smart Now Playing, Android/iOS integration, and M10+ permission-gated desktop screen/clipboard intelligence—do not implement unscheduled features prematurely.
+
+

@@ -1,0 +1,18 @@
+# CURRENT.md — Development Handover
+
+## Active Increment State
+- **M12.1–M12.5 Local Worker, Desktop Control, Screen/Input, Terminal/Coding & Security QA (Completed — Automated Preview-Ready, Synthetic Fixtures Only; Real Host OS/Shell/Disk Execution, M13+ & Production Gated)**:
+  - **M12.1–M12.2 Foundation (`server/desktopControl.ts`, `server.ts`)**: FastAPI/Tauri-compatible Windows local-worker contracts over owner-authenticated, CSRF-checked `/api/v1/desktop/*` routes with HMAC-SHA256 signed envelopes, expiry & signature verification, anti-replay nonces, capability discovery, honest worker connection status (`synthetic_windows_worker` ready vs. `tauri_windows_local_worker` offline fail-closed `403 REAL_OS_EXECUTION_DISABLED`), desktop app lifecycle controls, and approved-scope filesystem workflows with canonical path, traversal/UNC/device/ADS, symlink/NTFS junction, secret-file, and protected-root safeguards.
+  - **M12.3 Screen, Clipboard & Input Intelligence (`server/desktopIntelligence.ts`, `DesktopControlWorkspace.tsx`)**: Added synthetic `screen_inspect`, `screen_analyze`, `clipboard_read`, `clipboard_write`, `input_mouse`, and `input_keyboard` requiring explicit single-use M10 approval (denied in Private Context), automatic secret/PII redaction, prompt-injection neutralization, restricted vault-window capture blocking, bounded coordinates/text, and privileged shortcut blocking.
+  - **M12.4 Terminal & Coding Workflows (`server/desktopIntelligence.ts`, `DesktopControlWorkspace.tsx`)**: Added synthetic `code_inspect`, `code_debug`, `code_propose_edit`, `code_test_run`, `terminal_prepare`, and `terminal_run` confined to approved `Projects` root with exact command/cwd/patch SHA-256 approval binding, strict dev command allowlist, and unconditional blocking of shell injection, elevated execution, credential dumps, destructive commands, and network transfers.
+  - **M12.5 Security Integration QA & Fixes**: Hardened worker HMAC signature & expiry fail-closed gates (`401 WORKER_AUTH_ENVELOPE_INVALID` / `WORKER_AUTH_ENVELOPE_EXPIRED`) and extended `PROTECTED_ROOT_BLOCKED` to `fs_rename` and `fs_move`.
+  - **Verification Evidence (0 live AI calls, 0 real host OS/disk/shell mutations, 0 AI tokens)**:
+    - `server/desktopControl.test.ts` (`8/8` suites), `server/permissionGateway.test.ts` (`6/6`), `server/securityIntegrationM104.test.ts` (`4/4`), `tsc --noEmit`, and Vite production build all passed.
+  - **Remaining Blockers (Preview vs. Production)**:
+    - Real Windows OS, screen capture, clipboard, input, disk, and shell execution, native Tauri worker pairing, live external research retrieval, real browser automation, and M13+ remain disabled until Step F permanent Supabase Auth, worker isolation, and execution security gates pass.
+    - Step F permanent Supabase Auth & PostgreSQL/`pgvector` persistence remain gated; sessions, caches, approvals, grants, audit logs, research/browser/desktop histories live in ephemeral server memory; permanent FastAPI backend pending.
+    - Cloud Run preview URLs lack verifiable private-ingress isolation (Unlock Preview passcode remains required).
+    - Manual rendered visual QA across `320–1920px` (light/dark) pending (no headless browser in container); M08C motion system documented only; 4 moderate build-time-only transitive advisories in `vite-plugin-pwa > workbox-build`.
+
+## Next Recommended Action
+- Complete manual rendered desktop/mobile QA across `320–1920px` (light/dark) including Desktop Control (Worker, Apps, Files, Screen & Input, Terminal & Code tabs), resolve Supabase Auth credentials to authorize Step F permanent auth/persistence, and keep real OS/shell/browser/external retrieval gated until permanent auth and worker isolation pass.

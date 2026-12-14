@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0D0D12" />
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="#161622" />
+  <!-- Sprout stem -->
+  <path d="M256 154 C256 122 258 102 268 86" stroke="#4BB570" stroke-width="14" stroke-linecap="round" />
+  <!-- Left leaf -->
+  <path d="M256 118 C222 110 202 84 210 64 C236 66 254 88 256 118 Z" fill="#5EC27F" />
+  <!-- Right leaf -->
+  <path d="M266 98 C294 74 328 74 334 94 C320 116 290 116 266 98 Z" fill="#3FA362" />
+  <!-- Robot head shell -->
+  <defs>
+    <linearGradient id="lavenderShell" x1="120" y1="148" x2="392" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4C7FF" />
+      <stop offset="100%" stop-color="#9A83EE" />
+    </linearGradient>
+  </defs>
+  <!-- Ears -->
+  <rect x="92" y="244" width="32" height="72" rx="16" fill="#9A83EE" />
+  <rect x="388" y="244" width="32" height="72" rx="16" fill="#9A83EE" />
+  <!-- Head -->
+  <rect x="116" y="152" width="280" height="248" rx="96" fill="url(#lavenderShell)" />
+  <!-- Dark expressive face visor -->
+  <rect x="148" y="196" width="216" height="156" rx="64" fill="#181824" />
+  <!-- Eyes -->
+  <ellipse cx="212" cy="264" rx="18" ry="22" fill="#F4F1FF" />
+  <ellipse cx="300" cy="264" rx="18" ry="22" fill="#F4F1FF" />
+  <circle cx="206" cy="256" r="6" fill="#FFFFFF" />
+  <circle cx="294" cy="256" r="6" fill="#FFFFFF" />
+  <!-- Pink cheeks -->
+  <ellipse cx="182" cy="296" rx="16" ry="10" fill="#F9A8D4" fill-opacity="0.88" />
+  <ellipse cx="330" cy="296" rx="16" ry="10" fill="#F9A8D4" fill-opacity="0.88" />
+  <!-- Gentle smile -->
+  <path d="M236 300 Q256 318 276 300" stroke="#F4F1FF" stroke-width="10" stroke-linecap="round" fill="none" />
+</svg>
